@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Story Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10121a;color:#fff;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{text-align:center;padding:25px 5px}
+header h1{font-size:30px;color:#a78bfa}
+header p{color:#a1a1aa}
+.container{max-width:700px;margin:auto}
+.card{
+ background:#1c1f2b;border:1px solid #343849;
+ border-radius:15px;padding:20px;margin-bottom:18px;
+}
+h2{font-size:19px;color:#c4b5fd}
+label{display:block;margin:15px 0 7px;color:#ddd}
+input,select,textarea{
+ width:100%;padding:13px;border-radius:9px;
+ border:1px solid #45495a;background:#11141e;
+ color:white;font-size:15px;
+}
+textarea{min-height:90px;resize:vertical}
+button{
+ border:0;border-radius:9px;padding:13px 17px;
+ background:#8055e8;color:white;font-weight:bold;
+ font-size:15px;margin-top:14px;cursor:pointer;
+}
+button.secondary{background:#343849}
+button:active{opacity:.8}
+.output{
+ white-space:pre-wrap;line-height:1.6;
+ background:#11141e;border:1px solid #45495a;
+ border-radius:10px;padding:15px;min-height:100px;
+ overflow-wrap:anywhere;
+}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row button{flex:1}
+small{color:#aaa}
+footer{text-align:center;color:#777;padding:20px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+ <h1>🎬 AI STORY STUDIO</h1>
+ <p>Your personal story and animation workspace</p>
+</header>
+
+<div class="card">
+ <h2>📖 Story Generator Prompt</h2>
+
+ <label>Story Title</label>
+ <input id="title" placeholder="Enter your story title">
+
+ <label>Story Category</label>
+ <select id="genre">
+  <option>School and Teen Life</option>
+  <option>Family Drama</option>
+  <option>Friendship</option>
+  <option>Mystery</option>
+  <option>Horror (non-graphic)</option>
+  <option>Comedy</option>
+  <option>Adventure</option>
+  <option>Fantasy</option>
+  <option>Roblox Style Story</option>
+  <option>Life Lessons</option>
+ </select>
+
+ <label>Story Duration</label>
+ <select id="duration">
+  <option>1 minute</option>
+  <option>3 minutes</option>
+  <option>5 minutes</option>
+  <option>10 minutes</option>
+ </select>
+
+ <label>Animation Style</label>
+ <select id="style">
+  <option>2D Stickman Animation</option>
+  <option>Roblox Inspired Animation</option>
+  <option>2D Cartoon Animation</option>
+  <option>3D Cartoon Animation</option>
+ </select>
+
+ <label>Main Story Idea</label>
+ <textarea id="idea" placeholder="Describe what happens in your story..."></textarea>
+
+ <button onclick="generate()">Generate Story Prompt</button>
+</div>
+
+<div class="card">
+ <h2>✨ Your Generated Prompt</h2>
+ <div id="output" class="output">Your story prompt will appear here.</div>
+ <div class="row">
+  <button onclick="copyPrompt()">Copy Prompt</button>
+  <button class="secondary" onclick="clearAll()">Clear</button>
+ </div>
+ <small id="status"></small>
+</div>
+
+<div class="card">
+ <h2>🎭 Character Prompt Builder</h2>
+ <label>Character Name</label>
+ <input id="character" placeholder="Character name">
+ <label>Character Description</label>
+ <textarea id="appearance" placeholder="Clothing, hairstyle, personality, colors..."></textarea>
+ <button onclick="characterPrompt()">Create Character Prompt</button>
+ <div id="charOutput" class="output" style="margin-top:15px">Character prompt will appear here.</div>
+ <button class="secondary" onclick="copyCharacter()">Copy Character Prompt</button>
+</div>
+
+<div class="card">
+ <h2>🎥 Scene Prompt Builder</h2>
+ <label>Scene Description</label>
+ <textarea id="scene" placeholder="Describe the location and what happens..."></textarea>
+ <label>Camera View</label>
+ <select id="camera">
+  <option>Wide shot</option>
+  <option>Medium shot</option>
+  <option>Close-up</option>
+  <option>Side view</option>
+ </select>
+ <button onclick="scenePrompt()">Create Scene Prompt</button>
+ <div id="sceneOutput" class="output" style="margin-top:15px">Scene prompt will appear here.</div>
+ <button class="secondary" onclick="copyScene()">Copy Scene Prompt</button>
+</div>
+
+<footer>AI STORY STUDIO · Your Creative Workspace</footer>
+</div>
+
+<script>
+function generate(){
+ const title=document.getElementById("title").value.trim();
+ const genre=document.getElementById("genre").value;
+ const duration=document.getElementById("duration").value;
+ const style=document.getElementById("style").value;
+ const idea=document.getElementById("idea").value.trim();
+
+ if(!idea){
+  alert("Please enter your main story idea first.");
+  return;
+ }
+
+ const prompt=`CREATE AN ORIGINAL ANIMATED STORY
+
+Title: ${title || "Choose a suitable title"}
+Category: ${genre}
+Duration: ${duration}
+Animation Style: ${style}
+
+MAIN STORY IDEA:
+${idea}
+
+INSTRUCTIONS:
+1. Create an engaging beginning.
+2. Introduce the main characters.
+3. Develop a clear and interesting conflict.
+4. Build an emotional story progression.
+5. Include meaningful dialogue or narration.
+6. Divide the story into clear scenes.
+7. Describe character actions and backgrounds.
+8. Keep character appearances consistent.
+9. Give the story a satisfying and memorable ending.
+10. Make the story suitable for its requested duration.
+
+OUTPUT:
+- Story title
+- Character descriptions
+- Complete story script
+- Scene-by-scene breakdown
+- Animation prompts for every scene
+
+Make the story original, coherent and engaging.`;
+
+ document.getElementById("output").textContent=prompt;
+ document.getElementById("status").textContent="Prompt created successfully!";
+}
+
+function characterPrompt(){
+ const name=document.getElementById("character").value.trim();
+ const desc=document.getElementById("appearance").value.trim();
+ if(!name || !desc){alert("Enter a character name and description.");return;}
+ document.getElementById("charOutput").textContent=
+ `CHARACTER DESIGN PROMPT\n\nName: ${name}\nDescription: ${desc}\n\nCreate a consistent character reference design. Keep the same clothing, colors, hairstyle, proportions and facial features in every scene. Show clear front, side and back views where possible.`;
+}
+
+function scenePrompt(){
+ const desc=document.getElementById("scene").value.trim();
+ const camera=document.getElementById("camera").value;
+ if(!desc){alert("Enter a scene description.");return;}
+ document.getElementById("sceneOutput").textContent=
+ `ANIMATION SCENE PROMPT\n\nScene: ${desc}\nCamera: ${camera}\n\nDescribe the environment, lighting, character positions, movements, expressions and background details. Maintain character consistency and visual continuity.`;
+}
+
+async function copyText(id){
+ const text=document.getElementById(id).textContent;
+ if(!text || text.includes("will appear here")){
+  alert("Create something first.");return;
+ }
+ try{
+  await navigator.clipboard.writeText(text);
+  document.getElementById("status").textContent="Copied successfully!";
+ }catch(e){
+  alert("Please select and copy the text manually.");
+ }
+}
+function copyPrompt(){copyText("output")}
+function copyCharacter(){copyText("charOutput")}
+function copyScene(){copyText("sceneOutput")}
+function clearAll(){
+ document.getElementById("title").value="";
+ document.getElementById("idea").value="";
+ document.getElementById("output").textContent="Your story prompt will appear here.";
+ document.getElementById("status").textContent="";
+}
+</script>
+</body>
+</html>
